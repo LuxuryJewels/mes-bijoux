@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Avis | Admin Luxury</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: #0d0d0d;
+            color: white;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .header-avis {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #d4af37;
+            padding-bottom: 10px;
+        }
+
+        .btn-back {
+            background: transparent;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover {
+            background: #d4af37;
+            color: black;
+        }
+
+        .avis-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .avis-table th {
+            background: #1a1a1a;
+            color: #d4af37;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .avis-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .btn-delete-avis {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header-avis">
+        <h2><i class="fas fa-comments"></i> Avis Clients</h2>
+        <a href="admin.html" class="btn-back"><i class="fas fa-arrow-left"></i> Retour Admin</a>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="avis-table">
+            <thead>
+                <tr>
+                    <th>Client</th>
+                    <th>Commentaire</th>
+                    <th>Note</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="admin-reviews-body">
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Vérification admin
+        if (localStorage.getItem("isAdmin") !== "true") window.location.href = "admin-login.html";
+
+        const REVIEWS_DB_URL = "https://api.npoint.io/c03f63a13c7b9fb0b7b3";
+
+        async function renderReviews() {
+            const tbody = document.getElementById('admin-reviews-body');
+            try {
+                const response = await fetch(REVIEWS_DB_URL);
+                const reviews = await response.json();
+
+                tbody.innerHTML = reviews.map(r => `
+                    <tr>
+                        <td><strong>${r.name}</strong></td>
+                        <td>${r.comment}</td>
+                        <td style="color: #d4af37;">${"★".repeat(r.stars)}</td>
+                        <td>
+                            <button onclick="deleteReview(${r.id})" class="btn-delete-avis">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+
+                // Marquer comme lu pour la notification
+                localStorage.setItem('lastReviewCount', reviews.length);
+            } catch (e) { console.error(e); }
+        }
+
+        async function deleteReview(id) {
+            if (!confirm("Supprimer cet avis ?")) return;
+            const response = await fetch(REVIEWS_DB_URL);
+            let reviews = await response.json();
+            reviews = reviews.filter(r => r.id !== id);
+
+            await fetch(REVIEWS_DB_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(reviews)
+            });
+            renderReviews();
+        }
+
+        document.addEventListener('DOMContentLoaded', renderReviews);
+        // Une fois que les avis sont chargés sur la page admin-avis.html
+        localStorage.setItem('lastReviewCount', reviews.length);
+
+
+    </script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

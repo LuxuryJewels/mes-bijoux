@@ -1,0 +1,1246 @@
+/* =====================================================
+   PRODUITS
+===================================================== */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 120px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--glass);
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid var(--glass-border);
+    transition: 0.4s;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+    transform: translateX(-100%);
+    transition: 0.8s;
+}
+
+.card:hover::before {
+    transform: translateX(100%);
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    border-color: var(--gold);
+    box-shadow: 0 20px 40px rgba(212, 175, 55, 0.15);
+}
+
+.cart-container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+.cart-item {
+    background: var(--glass);
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: red;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* sur Mobile */
+@media (max-width: 600px) {
+    .cart-summary {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .checkout-section {
+        padding: 20px;
+    }
+}
+
+.checkout-section {
+    background: var(--glass);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    margin-top: 40px;
+}
+
+.checkout-section input,
+.checkout-section textarea {
+    font-size: 15px;
+}
+
+.checkout-section button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.checkout-section button:hover {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+}
+
+/* Pour remplacer alert("Ajouté avec succès ! ✨") */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--gold);
+    color: black;
+    padding: 15px 25px;
+    border-radius: 8px;
+    opacity: 0;
+    transition: 0.5s;
+    z-index: 9999;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+/* Animation fade + slide */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* Barre de recherche par nom ou categorie  */
+.search-container {
+    max-width: 500px;
+    margin: 10px auto 10px;
+    padding: 0 20px;
+}
+
+#search-input {
+    width: 100%;
+    padding: 15px 20px;
+    border-radius: 40px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+#search-input::placeholder {
+    color: #aaa;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 15px;
+    height: 250px;
+    object-fit: cover;
+    background-color: #111;
+    border-radius: 50%;
+}
+
+:root {
+    --gold: #d4af37;
+    --dark: #070707;
+    --glass: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(212, 175, 55, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--dark);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+h1,
+h2 {
+    font-family: 'Cinzel', serif;
+}
+
+
+/* NAVBAR & LOGO ROND */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(7, 7, 7, 0.8);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 15px 0;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: white;
+}
+
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--gold);
+}
+
+.burger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.burger span {
+    width: 25px;
+    height: 2px;
+    background: var(--gold);
+    transition: 0.4s;
+}
+
+.logo-circle {
+    width: 83px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: bold;
+    transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+    background: transparent;
+
+}
+
+.logo-circle:hover {
+    transform: rotate(360deg);
+}
+
+.loco_contenair {
+    display: flex;
+    gap: 5px;
+    margin-left: 1%;
+}
+
+.loco_contenair p {
+    margin-top: 25px;
+    position: relative;
+    font-weight: bold;
+}
+
+.loco_contenair span {
+    color: #d4af37;
+}
+
+/* HERO SECTION */
+.hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-carousel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.carousel-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+    /* Effet de fondu fluide */
+}
+
+.carousel-item.active {
+    opacity: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    /* Passe par-dessus les images */
+    text-align: center;
+    padding: 0 20px;
+}
+
+/* Optionnel : petite animation de zoom sur l'image active */
+.carousel-item.active {
+    animation: zoomEffect 10s infinite alternate;
+}
+
+@keyframes zoomEffect {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.1);
+    }
+}
+
+/* --- SECTION "À PROPOS" --- */
+.about-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: 50px auto;
+    /* Ajoute un peu d'espace avec les autres sections */
+}
+
+.about-image-wrapper {
+    flex: 1;
+    min-width: 300px;
+    /* Pour éviter que l'image ne devienne trop petite */
+}
+
+.about-image-wrapper img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+}
+
+.about-content {
+    flex: 1;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 40px;
+    backdrop-filter: blur(10px);
+    line-height: 1.8;
+}
+
+.about-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+    text-align: left;
+    color: var(--gold);
+}
+
+.about-content p {
+    margin-bottom: 15px;
+    color: #ccc;
+}
+
+/* --- ANIMATIONS SPÉCIFIQUES --- */
+.fade-in-left {
+    animation: fadeInLeft 1s ease-out forwards;
+    opacity: 0;
+    /* Assure que l'élément est caché avant l'animation */
+}
+
+.fade-in-right {
+    animation: fadeInRight 1s ease-out forwards;
+    opacity: 0;
+    /* Assure que l'élément est caché avant l'animation */
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* --- RESPONSIVE POUR LA SECTION "À PROPOS" --- */
+@media (max-width: 900px) {
+    .about-section {
+        flex-direction: column;
+        /* Empile les éléments sur les petits écrans */
+        text-align: center;
+        gap: 30px;
+    }
+
+    .about-image-wrapper {
+        min-width: unset;
+        /* Annule la contrainte de taille */
+        width: 80%;
+        /* Occupe une bonne partie de la largeur */
+    }
+
+    .about-content h2 {
+        text-align: center;
+        font-size: 2rem;
+    }
+}
+
+/* MENU BURGER */
+.burger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.burger span {
+    width: 30px;
+    height: 2px;
+    background: var(--gold);
+    transition: 0.3s;
+}
+
+/* CART ICON */
+.cart-icon {
+    position: relative;
+    text-decoration: none;
+    font-size: 24px;
+}
+
+#cart-count {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: var(--gold);
+    color: black;
+    font-size: 12px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.filter-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 100px;
+    /* Espace sous la navbar */
+    flex-wrap: wrap;
+    padding: 0 20px;
+}
+
+.filter-btn {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: 'Poppins', sans-serif;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--gold);
+    color: black;
+    border-color: var(--gold);
+}
+
+.category-badge {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: var(--gold);
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+/* PRODUITS ET CARTES */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 100px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+
+}
+
+.card {
+    background: var(--glass);
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid var(--glass-border);
+    transition: 0.5s;
+    text-align: center;
+}
+
+.card:hover {
+    transform: translateY(-15px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: black;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+    margin-top: 15px;
+    position: relative;
+    border: 2px solid transparent;
+    height: 40px;
+    padding: 0 30px;
+    text-transform: uppercase;
+    -webkit-transition: 0.2s all;
+    transition: 0.2s all;
+}
+
+.btn_tetu {
+    background: var(--gold);
+    color: black;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+    margin-top: 15px;
+    position: relative;
+    border: 2px solid transparent;
+    height: auto;
+    padding: 0 30px;
+    text-transform: uppercase;
+    -webkit-transition: 0.2s all;
+    transition: 0.2s all;
+
+}
+
+.btn-gold>span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    line-height: 38px;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.btn-gold:hover>span {
+    opacity: 1;
+    visibility: visible;
+}
+
+.btn-gold:hover,
+.btn_tetu:hover,
+.btn-gold-full:hover,
+.btn_hero:hover {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+}
+
+/* --- FEATURES --- */
+.features {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    padding: 60px 20px;
+    text-align: center;
+    flex-wrap: wrap;
+}
+
+.feature-card {
+    background: var(--glass);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid var(--glass-border);
+    flex: 1;
+    min-width: 250px;
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* --- TESTIMONIALS --- */
+.testimonials {
+    width: 80%;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+    max-width: 1300px;
+}
+
+.testimonial-grid {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -25px;
+    margin-left: -25px;
+    min-height: 450px;
+}
+
+.align-self-start {
+    align-self: flex-start;
+}
+
+.align-self-center {
+    align-self: center;
+}
+
+.align-self-end {
+    align-self: flex-end;
+}
+
+@media(max-width: 900px) {
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .testi-card {
+        margin-bottom: 10px;
+    }
+}
+
+.testi-card {
+    background: var(--glass);
+    border-left: 4px solid var(--gold);
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 400px;
+    flex: 1 0 0%;
+    margin-right: 15px;
+    margin-left: 15px;
+}
+
+.stars {
+    color: var(--gold);
+    margin-top: 10px;
+}
+/* new avis*/
+/* --- SECTION AVIS DYNAMIQUE --- */
+#testimonials-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+/* Style des cartes d'avis (comme tes produits) */
+.testi-card {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    padding: 30px;
+    border-radius: 20px;
+    transition: 0.4s;
+    text-align: center;
+}
+
+.testi-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(212, 175, 55, 0.1);
+}
+
+.testi-card p {
+    font-style: italic;
+    color: #eee;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.testi-card span {
+    display: block;
+    color: var(--gold);
+    font-weight: 600;
+    font-family: 'Cinzel', serif;
+}
+
+.stars {
+    margin-top: 10px;
+    color: var(--gold);
+    letter-spacing: 2px;
+}
+
+/* Formulaire Luxury */
+.add-review-form {
+    max-width: 600px;
+    margin: 60px auto;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--gold);
+    border-radius: 25px;
+    text-align: center;
+}
+
+.add-review-form h3 {
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    margin-bottom: 25px;
+}
+
+.add-review-form input, 
+.add-review-form textarea, 
+.add-review-form select {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 10px;
+    color: white;
+    outline: none;
+}
+
+.add-review-form input:focus {
+    border-color: var(--gold);
+}
+/* --- FOOTER --- */
+.main-footer {
+    background: linear-gradient(180deg, #050505, #000);
+    padding: 80px 20px 30px;
+    border-top: 1px solid var(--glass-border);
+    margin-top: 50px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+}
+
+.footer-section h4 {
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section p,
+.footer-section a {
+    color: #888;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-section a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 13px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: #444;
+}
+
+@media (max-width: 768px) {
+
+    .features,
+    .testimonial-grid {
+        flex-direction: column;
+        /* Force l'empilement vertical */
+        align-items: center;
+    }
+
+    .feature-card,
+    .testi-card {
+        width: 100%;
+        /* Prend toute la largeur disponible moins les marges */
+        max-width: 100%;
+    }
+
+    .footer-content {
+        text-align: center;
+        /* Centre le texte du footer sur mobile */
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* PANIER & FORMULAIRE */
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.qty-btn {
+    background: none;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.img_panier {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    transition: 0.3s;
+    object-fit: cover;
+}
+
+.input-luxe {
+    width: 100%;
+    padding: 15px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: white;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+    .burger {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 90px;
+        right: -100%;
+        height: 100vh;
+        width: 75%;
+        background: rgba(7, 7, 7, 0.95);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        padding: 40px;
+        transition: 0.5s ease-in-out;
+    }
+
+    .nav-menu.active {
+        right: 0;
+    }
+
+}
+
+/* --- RESPONSIVE PANIER --- */
+@media (max-width: 600px) {
+    .cart-item {
+        flex-direction: column;
+        /* On empile les éléments sur mobile */
+        text-align: center;
+        gap: 10px;
+    }
+
+    .cart-item img {
+        margin-right: 0;
+        width: 100px;
+        height: 100px;
+    }
+
+    .qty-wrapper {
+        justify-content: center;
+        margin: 10px 0;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .cart-summary h3 {
+        font-size: 1.3rem;
+        text-align: center;
+    }
+}
+
+/* --- ANIMATION BURGER --- */
+.burger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.burger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* --- EFFET FADE-IN --- */
+.fade-in {
+    animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- BOUTONS QUANTITÉ AMÉLIORÉS --- */
+.qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.qty-controls span {
+    min-width: 25px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.qty-btn {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.qty-btn:hover {
+    background: var(--gold);
+    color: black;
+}
+
+.btn-gold-full,
+.btn_hero {
+    background: var(--gold);
+    color: black;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+    margin-top: 15px;
+    align-items: center;
+}
+
+/* Pour le scroll */
+body::-webkit-scrollbar {
+    width: 10px;
+    background-color: black;
+}
+
+body::-webkit-scrollbar-thumb {
+    background-color: var(--gold);
+    border-radius: 5px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+    background-color: #555;
+}
+
+/* ===== MODAL CONFIRMATION ===== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.4s ease;
+    z-index: 10000;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-box {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 35px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    transform: scale(0.85);
+    transition: 0.4s ease;
+}
+
+.modal-overlay.active .modal-box {
+    transform: scale(1);
+}
+
+.modal-box h3 {
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.modal-box p {
+    color: #ccc;
+    margin-bottom: 30px;
+    font-size: 15px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn-cancel {
+    background: transparent;
+    border: 1px solid #777;
+    color: #ccc;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-cancel:hover {
+    background: #222;
+}
+
+.btn-confirm {
+    background: var(--gold);
+    border: none;
+    color: black;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* bouton apk */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    /* Espace entre l'APK et le Panier */
+}
+
+.apk-download-nav {
+    display: flex;
+    align-items: center;
+    background: #1a1a1a;
+    /* Fond sombre luxe */
+    color: #d4af37 !important;
+    /* Couleur Or/Doré pour Luxury Jewels */
+    padding: 6px 12px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 14px;
+    border: 1px solid #d4af37;
+    transition: all 0.3s ease;
+}
+
+.apk-download-nav i {
+    margin-right: 6px;
+    font-size: 16px;
+}
+
+.apk-badge-text {
+    font-weight: 600;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.apk-download-nav:hover {
+    background: #d4af37;
+    color: #1a1a1a !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+}
+
+/* Cache le texte sur très petits écrans pour gagner de la place */
+@media (max-width: 480px) {
+    .apk-badge-text {
+        display: none;
+    }
+
+    .apk-download-nav {
+        padding: 8px;
+        border-radius: 50%;
+    }
+
+    .apk-download-nav i {
+        margin-right: 0;
+    }
+}
+
+/* animation pour le logo pour acceder a la page admin-login */
+
+.logo-circle:active {
+    transform: scale(0.98);
+    /* Légère pression visuelle */
+    transition: transform 5s linear;
+    /* Le logo rétrécit très lentement pendant les 5s */
+}
+
+/* Animation de pulsation quand on reste appuyé sur le logo */
+.logo-pressing {
+    animation: logoPulse 1.5s infinite ease-in-out;
+    cursor: wait;
+}
+
+@keyframes logoPulse {
+    0% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    50% {
+        transform: scale(0.92);
+        filter: brightness(1.3) drop-shadow(0 0 10px #d4af37);
+    }
+
+    100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+}
+
+/* Désactiver la sélection de l'image pour ne pas gêner l'appui long */
+.logo-circle {
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    /* Empêche le menu "Enregistrer l'image" sur iPhone */
+}
+
+
+/* new produits */
+/* --- STYLE BADGE NEW LUXURY --- */
+.card {
+    position: relative; /* Indispensable pour que le badge reste dans la carte */
+}
+
+.badge-new {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%); /* Dégradé Or */
+    color: #000; /* Texte noir pour le contraste sur l'or */
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    z-index: 10;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    animation: shineNew 2s infinite ease-in-out;
+}
+@keyframes shineNew {
+    0% { transform: scale(1); filter: brightness(1); }
+    50% { transform: scale(1.05); filter: brightness(1.3); }
+    100% { transform: scale(1); filter: brightness(1); }
+}

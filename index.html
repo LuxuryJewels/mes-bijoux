@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Shop | Excellence & Prestige</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" href="img/logo1.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="loco_contenair">
+                <div class="logo-wrapper">
+                    <a href="index.html"><img src="img/logo1.png" class="logo-circle" alt="">
+                </div>
+                <p><span>Luxury</span> Jewels</p>
+                </a>
+            </div>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">Accueil</a></li>
+                <li><a href="#catalogue-items" class="nav-link">Collections</a></li>
+                <li><a href="panier.html" class="nav-link">Mon Panier</a></li>
+            </ul>
+
+            <div class="nav-right">
+                <a href="Luxury Jewels_1_1.0.apk" class="apk-download-nav" title="Télécharger l'APK" download>
+                    <i class="fas fa-upload"></i>
+                    <span class="apk-badge-text">APK</span>
+                </a>
+
+                <a href="panier.html" class="cart-icon">
+                    <span class="icon">🛒</span>
+                    <span id="cart-count">0</span>
+                </a>
+
+                <div class="burger" id="burger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-carousel">
+            <div class="carousel-item active"
+                style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('img/baniere1.png');">
+            </div>
+            <div class="carousel-item"
+                style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('img/accesoir8.jpg');">
+            </div>
+            <div class="carousel-item"
+                style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('img/baniere3.png');">
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <h1 class="fade-in">L'Éclat de l'Exclusivité</h1>
+            <p class="fade-in">Diamants, Or et Pierres Précieuses sélectionnés pour l'Élite.</p>
+            <a href="#catalogue-items" class="btn_hero">Explorer la Collection</a>
+        </div>
+    </section>
+    <section class="about-section container">
+        <div class="about-image-wrapper fade-in-left">
+            <img src="img/logo.png" alt="À propos de Luxury Shop">
+        </div>
+        <div class="about-content fade-in-right">
+            <h2 class="gold-title">L'Art de l'Exclusivité</h2>
+            <p>
+                Chez <strong>Luxury Jewels</strong>, nous curons des pièces d'exception issues des plus grandes maisons
+                et de créateurs indépendants. Chaque article est sélectionné pour son artisanat impeccable, sa rareté et
+                son design intemporel.
+            </p>
+            <p>
+                Notre mission est de vous offrir une expérience d'achat inégalée, où le luxe et le service personnalisé
+                se rencontrent. Découvrez un univers où chaque détail compte.
+            </p>
+            <a href="#catalogue-items" class="btn_tetu">Découvrir notre philosophie</a>
+        </div>
+    </section>
+    <!-- Pour remplacer alert("Ajouté avec succès ! ✨") -->
+    <div id="toast" class="toast"></div>
+
+
+    <div class="filter-container">
+        <button class="filter-btn active" onclick="filterCategory('tous')">Tous</button>
+        <button class="filter-btn" onclick="filterCategory('Montres')">Montres</button>
+        <button class="filter-btn" onclick="filterCategory('Accessoires')">Accessoires</button>
+        <button class="filter-btn" onclick="filterCategory('Parfum')">Parfum</button>
+    </div>
+    <div class="search-container">
+        <input type="text" id="search-input" placeholder="Rechercher un nom, une catégorie ou un prix (ex: 50000)...">
+    </div>
+    <main id="catalogue-items"  class="products-grid container"></main>
+    <div id="load-more-container" style="text-align: center; margin: 40px 0;">
+        <button id="btn-load-more" class="btn-gold" style="padding: 15px 50px;">
+            Découvrir plus d'articles
+        </button>
+    </div>
+
+    <section class="features container fade-in">
+        <div class="feature-card">
+            <span class="feature-icon">🛡️</span>
+            <h4>Authenticité</h4>
+            <p>Produits certifiés d'origine</p>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">🚀</span>
+            <h4>Livraison Rapide</h4>
+            <p>Expédition sécurisée sous 24h</p>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">⭐</span>
+            <h4>Service VIP</h4>
+            <p>Accompagnement personnalisé</p>
+        </div>
+    </section>
+
+    <section class="testimonials container fade-in" style="padding: 100px 20px;">
+    <h2 class="section-title">L'avis de nos Clients Élite</h2>
+    
+    <div id="testimonials-container">
+        </div>
+
+    <div class="add-review-form">
+        <h3>Partagez votre expérience</h3>
+        <input type="text" id="rev-name" placeholder="Votre Nom Complet">
+        <textarea id="rev-comment" placeholder="Votre témoignage sur nos bijoux..." rows="4"></textarea>
+        <select id="rev-stars">
+            <option value="5">⭐⭐⭐⭐⭐ (Excellent)</option>
+            <option value="4">⭐⭐⭐⭐ (Très Bien)</option>
+            <option value="3">⭐⭐⭐ (Correct)</option>
+        </select>
+        <button onclick="submitReview()" class="btn-gold" style="width: 100%;">Publier mon avis</button>
+    </div>
+</section>
+
+    <footer class="main-footer">
+        <div class="footer-content container">
+            <div class="footer-section">
+                <div class="loco_contenair">
+                    <div class="logo-wrapper">
+                        <a href="#"><img src="img/logo1.png" class="logo-circle" alt="">
+                    </div>
+                    <p><span>Luxury</span> Jewels</p>
+                    </a>
+                </div>
+                <p>L'excellence et le prestige à votre portée.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#">Accueil</a></li>
+                    <li><a href="#catalogue">Boutique</a></li>
+                    <li><a href="panier.html">Mon Panier</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>📧 contact@luxuryshop.com</p>
+                <p>📱 +237 6XX XX XX XX</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Luxury Shop - Créé pour l'élite.</p>
+        </div>
+    </footer>
+    <script src="js/app.js"></script>
+    <a href="admin-login.html" style="display: none;" id="admin-link"></a>
+</body>
+
+</html>

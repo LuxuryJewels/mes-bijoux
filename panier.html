@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Panier | Luxury Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="shortcut icon" href="img/logo1.png" type="image/x-icon">
+</head>
+
+<body id="cart-page">
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="loco_contenair">
+                <div class="logo-wrapper">
+                    <a href="index.html"><img src="img/logo1.png" class="logo-circle" alt="">
+                </div>
+                <p><span>Luxury</span> Jewels</p>
+                </a>
+            </div>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">Accueil</a></li>
+
+                <li><a href="panier.html" class="nav-link">Mon Panier</a></li>
+            </ul>
+
+            <div class="nav-right">
+                <a href="Luxury Jewels_1_1.0.apk" class="apk-download-nav" title="Télécharger l'APK" download>
+                    <i class="fas fa-upload"></i>
+                    <span class="apk-badge-text">APK</span>
+                </a>
+
+                <a href="panier.html" class="cart-icon">
+                    <span class="icon">🛒</span>
+                    <span id="cart-count">0</span>
+                </a>
+
+                <div class="burger" id="burger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="cart-container" style="margin-top: 130px;">
+        <h2 class="section-title fade-in">Votre Panier</h2>
+
+        <div id="cart-list" class="cart-items-wrapper"></div>
+
+        <div class="cart-summary fade-in">
+            <h3>Total : <span id="cart-total">0 FCFA</span></h3>
+        </div>
+
+        <button class="btn-gold-full" style="margin-bottom: 20px;" onclick="clearCart()">Vider le panier 🗑️</button>
+        <div id="delivery-form" class="checkout-section fade-in">
+            <h3 class="gold-title">Informations de Livraison</h3>
+            <div class="form-group">
+                <input type="text" id="name" class="input-luxe" placeholder="Nom complet">
+                <input type="text" id="phone" class="input-luxe" placeholder="Téléphone (ex: 690...)">
+                <textarea id="address" class="input-luxe" placeholder="Adresse de livraison (Ville, Quartier, Rue...)"
+                    rows="3"></textarea>
+            </div>
+            <button class="btn-gold-full" onclick="checkout()">
+                Commander via WhatsApp 💬
+            </button>
+        </div>
+    </div>
+    <footer class="main-footer">
+        <div class="footer-content container">
+            <div class="footer-section">
+                <div class="loco_contenair">
+                    <div class="logo-wrapper">
+                        <a href="index.html"><img src="img/logo1.png" class="logo-circle" alt="">
+                    </div>
+                    <p><span>Luxury</span> Jewels</p>
+                    </a>
+                </div>
+                <p>L'excellence et le prestige à votre portée.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+
+                    <li><a href="panier.html">Mon Panier</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>📧 contact@luxuryshop.com</p>
+                <p>📱 +237 6XX XX XX XX</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Luxury Shop - Créé pour l'élite.</p>
+        </div>
+    </footer>
+    <script src="js/app.js"></script>
+
+    <!-- MODAL CONFIRMATION -->
+    <div id="confirm-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h3 id="modal-title"></h3>
+            <p id="modal-message"></p>
+
+            <div class="modal-actions">
+                <button id="modal-cancel" class="btn-cancel">Annuler</button>
+                <button id="modal-confirm" class="btn-confirm">OK</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

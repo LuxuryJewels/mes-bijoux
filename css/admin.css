@@ -1,0 +1,489 @@
+  
+        /* Configuration plein écran */
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d0d0d;
+            color: #fff;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        /* Header */
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 30px;
+            background: #1a1a1a;
+            border-bottom: 1px solid #d4af37;
+        }
+
+        .admin-header {
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .admin-header h1 {
+                font-size: 1.2rem;
+            }
+        }
+
+        h1 {
+            color: #d4af37;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        /* Conteneur principal */
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 10px;
+                gap: 15px;
+            }
+
+            .form-container {
+                padding: 15px;
+            }
+        }
+
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* SECTION TABLEAU CORRIGÉE */
+        .table-wrapper {
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background-color: #1a1a1a;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+
+        .table-container {
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            /* Très important pour forcer l'alignement */
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: #333;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #444;
+            text-align: center;
+            word-wrap: break-word;
+            /* Empêche le texte de casser l'alignement */
+        }
+
+        th {
+            color: #d4af37;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        /* Définition des largeurs de colonnes pour l'alignement */
+        .col-id {
+            width: 80px;
+        }
+
+        .col-nom {
+            width: auto;
+        }
+
+        .col-cat {
+            width: 150px;
+        }
+
+        .col-prix {
+            width: 150px;
+        }
+
+        .col-img {
+            width: 100px;
+        }
+
+        .col-actions {
+            width: 180px;
+        }
+
+        /* Formulaire en bas */
+        .form-container {
+            background-color: #1a1a1a;
+            padding: 20px;
+            border-top: 2px solid #d4af37;
+            border-radius: 8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        input,
+        select {
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #444;
+            background-color: #222;
+            color: #fff;
+        }
+
+        input,
+        select {
+            transition: border 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Boutons */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button {
+            transform: translateY(0);
+        }
+
+        button:active {
+            transform: translateY(2px);
+        }
+
+        #btn-submit {
+            background-color: #d4af37;
+            color: #000;
+            flex: 2;
+        }
+
+        #btn-cancel {
+            background-color: #444;
+            color: #fff;
+            flex: 1;
+        }
+
+        .btn-delete {
+            background-color: #d9534f;
+            color: white;
+            padding: 5px 10px;
+            margin: 2px;
+        }
+
+        .btn-modify {
+            background-color: #f0ad4e;
+            color: white;
+            padding: 5px 10px;
+            margin: 2px;
+        }
+
+        /* Effets hover */
+        button:hover {
+            opacity: 0.8;
+        }
+
+        /* Cloche & Badge */
+        .notification-bell {
+            position: relative;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        #order-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: red;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /*cloche vibre  */
+        /* Animation de secousse (Vibration) */
+        @keyframes shake {
+            0% {
+                transform: rotate(0);
+            }
+
+            15% {
+                transform: rotate(15deg);
+            }
+
+            30% {
+                transform: rotate(-15deg);
+            }
+
+            45% {
+                transform: rotate(10deg);
+            }
+
+            60% {
+                transform: rotate(-10deg);
+            }
+
+            75% {
+                transform: rotate(5deg);
+            }
+
+            85% {
+                transform: rotate(-5deg);
+            }
+
+            100% {
+                transform: rotate(0);
+            }
+        }
+
+        .notification-bell {
+            position: relative;
+            font-size: 28px;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        /* Cette classe sera ajoutée via JS s'il y a des commandes non lues */
+        .notification-bell.ring {
+            animation: shake 0.5s ease-in-out infinite;
+            color: #d4af37;
+            /* Optionnel : change la couleur quand ça sonne */
+        }
+
+        #order-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4d4d;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 7px;
+            font-size: 12px;
+            font-weight: bold;
+            border: 2px solid #1a1a1a;
+        }
+
+        /* Scrollbar */
+        .table-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 768px) {
+
+            .col-id,
+            .col-cat {
+                display: none;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+
+
+        /* Le CSS Moderne (À ajouter dans style.css)
+Ce code ajoute des effets de verre (glassmorphism), 
+des arrondis élégants et gère la transformation du tableau sur petit écran. tableau de la page admin.html*/
+        /* --- UI/UX MODERNE POUR LE TABLEAU ADMIN --- */
+        .admin-container {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .table-wrapper {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: white;
+        }
+
+        thead {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            color: #d4af37;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            vertical-align: middle;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        /* Style des boutons dans le tableau */
+        .btn-action {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-edit {
+            background: #d4af37;
+            color: black;
+        }
+
+        .btn-delete {
+            background: #ff4d4d;
+            color: white;
+            margin-left: 5px;
+        }
+
+        /* --- RESPONSIVE : Transformation en CARTES --- */
+        @media (max-width: 768px) {
+
+            table,
+            thead,
+            tbody,
+            th,
+            td,
+            tr {
+                display: block;
+            }
+
+            thead {
+                display: none;
+                /* Cache les titres du tableau sur mobile */
+            }
+
+            tr {
+                margin-bottom: 15px;
+                border: 1px solid rgba(212, 175, 55, 0.3);
+                border-radius: 12px;
+                padding: 10px;
+                background: rgba(255, 255, 255, 0.02);
+            }
+
+            td {
+                border-bottom: none;
+                padding: 8px 10px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                text-align: right;
+            }
+
+            /* Ajoute le nom de la colonne avant la valeur sur mobile */
+            td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                color: #d4af37;
+                text-transform: capitalize;
+                text-align: left;
+                flex: 1;
+            }
+
+            .btn-action {
+                width: 48%;
+                /* Boutons côte à côte sur mobile */
+            }
+        }
+
+        @media (max-width: 768px) {
+            tr {
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            }
+        }
+  
+        .btn-avis-top {
+    position: relative;
+    background: #1a1a1a;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    padding: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-right: 10px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.badge-avis {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ff4d4d;
+    color: white;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 50%;
+    display: none; /* Caché par défaut */
+}

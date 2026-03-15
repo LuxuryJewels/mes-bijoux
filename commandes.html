@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historique des Commandes | Luxury Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" href="img/logo1.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark-bg: #0d0d0d;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --danger: #ff4d4d;
+        }
+
+        body {
+            background: var(--dark-bg);
+            color: white;
+            margin: 0;
+            padding: 15px;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Header Responsive */
+        .header-orders {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        /* Cartes de commandes modernes */
+        .order-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--gold);
+            transition: transform 0.3s ease;
+        }
+
+        .order-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .client-info {
+            color: var(--gold);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .order-date {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .address-box {
+            font-size: 0.9rem;
+            color: #ccc;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Grille d'items responsive */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            gap: 12px;
+            margin: 15px 0;
+            padding: 15px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .item-box {
+            position: relative;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px;
+            border-radius: 10px;
+        }
+
+        .item-box img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .qty-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--gold);
+            color: black;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 10px;
+        }
+
+        /* Footer de la carte */
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .total-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        /* Boutons */
+        .btn-delete {
+            background: rgba(217, 83, 79, 0.2);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+
+        .btn-delete:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-back {
+            color: var(--gold);
+            text-decoration: none;
+            border: 1px solid var(--gold);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* lien de contacte pour whatsapp */
+        .whatsapp-link {
+            background: rgba(37, 211, 102, 0.1);
+            /* Vert WhatsApp très léger */
+            color: #25D366 !important;
+            /* Couleur officielle WhatsApp */
+            text-decoration: none;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-link:hover {
+            background: #25D366;
+            color: #fff !important;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-link i {
+            font-size: 1.1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .header-orders {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .order-header {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .order-footer {
+                flex-direction: column;
+                gap: 15px;
+                width: 100%;
+            }
+
+            .btn-delete {
+                width: 100%;
+            }
+
+            h1 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header-orders">
+        <a href="admin.html" class="btn-back"><i class="fas fa-arrow-left"></i> Admin</a>
+        <h1>Commandes Reçues</h1>
+        <button onclick="clearReadOrders()" class="btn-delete" style="border-color: #555; color: #aaa;">
+            <i class="fas fa-trash-sweep"></i> Nettoyer
+        </button>
+    </div>
+
+    <div id="orders-list">
+    </div>
+
+    <script src="js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadOrders(); // Charge les commandes
+    
+            // Marquer TOUTES les commandes comme lues dès l'entrée sur la page
+            let needsUpdate = false;
+            orders.forEach(o => {
+                if (o.read !== true) {
+                    o.read = true;
+                    needsUpdate = true;
+                }
+            });
+    
+            // Si on a modifié des commandes, on enregistre sur le serveur/cloud
+            if (needsUpdate) {
+                await saveOrdersToCloud();
+                // Une fois enregistré, le badge passera à 0 au prochain retour sur l'admin
+            }
+    
+            renderOrdersPage();
+        });
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (localStorage.getItem("isAdmin") !== "true") {
+                window.location.href = "admin-login.html";
+                return;
+            }
+            await loadOrders();
+            renderOrdersPage();
+        });
+
+        function renderOrdersPage() {
+            const container = document.getElementById('orders-list');
+            if (!orders || orders.length === 0) {
+                container.innerHTML = `
+                    <div style='text-align:center; margin-top:100px;'>
+                        <i class="fas fa-box-open" style="font-size: 3rem; color: #333; margin-bottom: 15px;"></i>
+                        <p style='color:#666;'>Aucune commande dans l'historique.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = [...orders].reverse().map(o => {
+                // Nettoyage du numéro pour WhatsApp (enlève les espaces, parenthèses et le +)
+                const cleanPhone = o.client.phone.replace(/\D/g, '');
+
+                return `
+        <div class="order-card">
+            <div class="order-header">
+                <div>
+                    <div class="client-info"><i class="fas fa-user"></i> ${o.client.name}</div>
+                    <div class="order-date">${o.date}</div>
+                </div>
+                <a href="https://wa.me/${cleanPhone}" target="_blank" class="whatsapp-link">
+                    <i class="fab fa-whatsapp"></i> ${o.client.phone}
+                </a>
+            </div>
+
+            <div class="address-box">
+                <i class="fas fa-map-marker-alt" style="color: var(--gold);"></i>
+                ${o.client.address}
+            </div>
+            
+            <div class="items-grid">
+                ${o.items.map(item => `
+                    <div class="item-box">
+                        <img src="img/${item.image}" onerror="this.src='img/logo1.png'">
+                        <span class="qty-badge">x${item.qty}</span>
+                    </div>
+                `).join('')}
+            </div>
+
+            <div class="order-footer">
+                <div class="total-price">${o.total.toLocaleString()} <span style="font-size: 0.8rem; color: var(--gold);">FCFA</span></div>
+                <button onclick="deleteSingleOrder(${o.id})" class="btn-delete">
+                    <i class="fas fa-trash"></i> Supprimer
+                </button>
+            </div>
+        </div>
+    `;
+            }).join('');
+        }
+
+        // Les fonctions deleteSingleOrder et clearReadOrders restent identiques à votre logique
+        async function deleteSingleOrder(id) {
+            if (!confirm("Supprimer cette commande ?")) return;
+            orders = orders.filter(o => o.id !== id);
+            await saveOrdersToCloud();
+            renderOrdersPage();
+        }
+
+        async function clearReadOrders() {
+            if (!confirm("Supprimer toutes les commandes lues ?")) return;
+            orders = orders.filter(o => o.read === false);
+            await saveOrdersToCloud();
+            renderOrdersPage();
+        }
+
+        async function saveOrdersToCloud() {
+            try {
+                await fetch(ORDERS_DB_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orders)
+                });
+            } catch (e) { console.error("Erreur de sauvegarde", e); }
+        }
+
+    </script>
+</body>
+
+</html>
